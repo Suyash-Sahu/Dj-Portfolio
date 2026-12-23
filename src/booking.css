@@ -1,0 +1,400 @@
+#booking {
+  --line: #817b99;
+  --warning: #ff9c9c;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 77% 45%, #6c3bff30, transparent 48%),
+    linear-gradient(140deg, var(--ink) 25%, #120d22 76%, var(--ink));
+  padding-block: clamp(64px, 8vw, 144px);
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+#booking-heading {
+  margin-bottom: clamp(32px, 3vw, 56px);
+}
+.booking-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 32px;
+}
+.booking-field label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
+}
+.booking-field small,
+.booking-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.booking-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 2px;
+  color-scheme: dark;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  font:
+    500 clamp(16px, 1.25vw, 18px)/1.45 'Manrope Variable',
+    Manrope,
+    sans-serif;
+  color: var(--paper);
+  transition: border-color 160ms;
+  scroll-margin-block: 96px calc(var(--deck) + 72px);
+}
+.booking-field input {
+  height: 48px;
+}
+.booking-field textarea {
+  display: block;
+  min-height: 120px;
+  resize: vertical;
+}
+.booking-field input::-webkit-date-and-time-value {
+  text-align: left;
+}
+.booking-form :is(input, textarea):focus {
+  border-color: var(--pink);
+}
+.booking-form :is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--warning);
+}
+.booking-error:not(:empty) {
+  display: block;
+  color: var(--warning);
+  font-size: 14px;
+  margin-top: 6px;
+}
+.booking-actions {
+  display: grid;
+  gap: 16px;
+}
+.booking-actions p {
+  margin: 0;
+  line-height: 1.5;
+}
+.booking-actions .btn {
+  justify-content: center;
+}
+.booking-actions .btn:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+.booking-status {
+  font-size: 15px;
+}
+.booking-status:empty {
+  display: none;
+}
+.booking-status[data-state='success'] {
+  color: #83e6c4;
+}
+.booking-status[data-state='error'] {
+  color: var(--warning);
+}
+.booking-form .booking-manual {
+  resize: vertical;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+
+/* Paper ticket in narrow layouts, suspended pass when the columns fit. */
+.booking-pass {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.pass-frame {
+  container-type: inline-size;
+  filter: drop-shadow(8px 20px 12px #05020b80);
+}
+.pass-card {
+  --fiber: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.32' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  position: relative;
+  overflow: hidden;
+  background:
+    var(--fiber), linear-gradient(155deg, transparent 42%, #0001 43%, #fffffbb0 43.4%, transparent 45%),
+    linear-gradient(105deg, #ddd6cd, #fff9f3 38%, #eee5da 88%, #f9f3e8);
+  color: #130f19;
+  padding: 20px 24% 12px 6%;
+  border-radius: 6px;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 4px, #000 4.5px) 0 0 / 50.1% 14px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 4px, #000 4.5px) 100% 0 / 50.1% 14px repeat-y;
+}
+.pass-heading strong {
+  display: block;
+  font:
+    400 clamp(32px, 11cqw, 54px)/1 Anton,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+}
+.pass-heading div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.pass-wave {
+  display: none;
+}
+.pass-info,
+.pass-event {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pass-event {
+  margin-top: 12px;
+  border-top: 1px solid;
+  padding-top: 8px;
+}
+.pass-info {
+  display: none;
+  margin-top: 8px;
+  border-top: 1px dashed;
+  padding-top: 8px;
+}
+.pass-card.is-open .pass-info {
+  display: block;
+}
+.pass-card [data-preview] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.65;
+  transition: opacity 120ms;
+}
+.pass-card .filled {
+  opacity: 1;
+}
+.pass-card [data-preview='venue'] {
+  font-size: 1.28em;
+  font-weight: 800;
+}
+.pass-toggle {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font:
+    800 13px 'Manrope Variable',
+    Manrope,
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pass-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+}
+.pass-barcode {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 19%;
+  border-left: 1px dashed #130f19;
+}
+.pass-barcode::before {
+  content: '';
+  position: absolute;
+  inset: 10% 28% 10% 20%;
+  background: repeating-linear-gradient(
+    0deg,
+    #130f19 0 2px,
+    transparent 2px 4px,
+    #130f19 4px 5px,
+    transparent 5px 6px,
+    #130f19 6px 11px,
+    transparent 11px 13px,
+    #130f19 13px 16px,
+    transparent 16px 17px
+  );
+}
+
+@media (min-width: 768px) {
+  .booking-form {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 7%;
+  }
+  .booking-actions {
+    justify-items: start;
+  }
+  .booking-pass {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    justify-self: center;
+    width: min(88%, 420px);
+    pointer-events: none;
+  }
+  .pass-frame {
+    transform-origin: 50% 8%;
+    transform: rotate(8deg) translateX(6%);
+    filter: drop-shadow(15px 28px 18px #030108bb);
+  }
+  .pass-card {
+    padding: 22% 9% 18%;
+    border-radius: 3cqw;
+    mask:
+      radial-gradient(circle at 50% 50%, transparent 1.3cqw, #000 1.45cqw) 0 calc(100% - 5cqw) / 8.33333%
+        6cqw repeat-x,
+      linear-gradient(#000 0 0) top / 100% calc(100% - 10.9cqw) no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% 5.1cqw no-repeat;
+  }
+  .pass-heading strong {
+    font-size: 22cqw;
+    letter-spacing: -0.025em;
+  }
+  .pass-heading div {
+    font-size: max(10px, 3.4cqw);
+  }
+  .pass-wave {
+    display: block;
+    width: 100%;
+    margin-block: 6cqw;
+  }
+  .pass-event,
+  .pass-info {
+    font-size: max(13px, 4.5cqw);
+    padding-top: 3cqw;
+    margin-top: 3cqw;
+  }
+  .pass-info {
+    display: block;
+  }
+  .pass-toggle,
+  .pass-barcode {
+    display: none;
+  }
+  .pass-card [data-preview='message'] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    height: 2.9em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin-top: 0.4em;
+  }
+
+  /* Two lengths of woven tape meet at a metal snap hook. */
+  .pass-ribbon {
+    position: absolute;
+    top: -12cqw;
+    left: 45cqw;
+    width: 10cqw;
+    height: 10cqw;
+    border: 1cqw solid #978984;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 2px #fff,
+      1px 2px #302930,
+      0 -1px #ffe6d5;
+  }
+  .pass-ribbon::before,
+  .pass-ribbon::after {
+    content: '';
+    position: absolute;
+    width: 11cqw;
+    height: 180cqw;
+    left: 50%;
+    bottom: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 1cqw;
+    background:
+      repeating-linear-gradient(40deg, transparent 0 1px, #e0ceff44 1.5px 2px),
+      repeating-linear-gradient(-40deg, transparent 0 1px, #09031660 1.5px 2px),
+      linear-gradient(
+        90deg,
+        #351076,
+        #9661f3 5%,
+        #5119ab 12%,
+        #7036cc 50%,
+        #4c2384 85%,
+        #8650dd 96%,
+        #210733
+      );
+    box-shadow: 2px 1px 4px #030108bb;
+    transform: translateX(-50%) rotate(-23deg);
+  }
+  .pass-ribbon::after {
+    transform: translateX(-50%) rotate(14deg);
+  }
+  .pass-eyelet {
+    position: absolute;
+    top: 4cqw;
+    left: 45cqw;
+    width: 10cqw;
+    height: 10cqw;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #130c17 41%, #8b7977 43%, transparent 50%),
+      conic-gradient(#392a27, #eee6d9, #463c3b, #fff, #282023, #aaa09b, #392a27);
+    box-shadow:
+      0 2px 2px #24171799,
+      inset 0 1px 2px #181316cc;
+  }
+  .pass-eyelet::before {
+    content: '';
+    position: absolute;
+    top: -8cqw;
+    left: 3cqw;
+    width: 4cqw;
+    height: 13cqw;
+    border-radius: 2cqw;
+    background: linear-gradient(
+      90deg,
+      #302021,
+      #979395 18%,
+      #ffefdc 28%,
+      #8a807d 53%,
+      #332928 83%,
+      #978d87
+    );
+    box-shadow: 1px 1px 2px #130c1799;
+  }
+}
+@media (min-width: 960px) {
+  .booking-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .booking-field:nth-child(n + 5) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not([data-motion='off']) .pass-frame {
+      animation: settle-pass linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 85%;
+    }
+    @keyframes settle-pass {
+      from {
+        transform: rotate(11deg) translateX(6%);
+      }
+      to {
+        transform: rotate(8deg) translateX(6%);
+      }
+    }
+  }
+}

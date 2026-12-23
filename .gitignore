@@ -1,0 +1,34 @@
+# Dependencies and Vite build output
+node_modules/
+dist/
+.vite/
+.vite-temp/
+*.timestamp-*.mjs
+/Nishant-Sahu-portfolio.zip
+
+# Browser checks and test reports
+.checks/
+playwright-report/
+test-results/
+coverage/
+
+# Local settings and secrets
+.env*
+!.env.example
+!.env.*.example
+*.local
+
+# Logs and temporary files
+*.log
+*.swp
+*.swo
+*~
+
+# Editor and OS metadata
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

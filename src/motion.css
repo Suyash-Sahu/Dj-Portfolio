@@ -1,0 +1,127 @@
+@import 'lenis/dist/lenis.css';
+.stage {
+  overflow: hidden;
+  transform-origin: 74% 46%;
+  pointer-events: none;
+}
+.stage canvas {
+  mix-blend-mode: screen;
+}
+.stage:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #080714 2%, #0807148a 86%, transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.entered) .stage:before {
+    animation: doors-open 1.35s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+  html:not(.entered) .signal {
+    animation: trace-light 1.1s 0.1s both;
+  }
+  html:not(.entered) .hero-copy {
+    animation: arrive 0.82s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+}
+@keyframes doors-open {
+  from {
+    opacity: 1;
+    transform: translateX(2%);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-80%);
+  }
+}
+@keyframes trace-light {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(18px);
+  }
+}
+html[data-motion='on'] .top .signal svg {
+  animation: meter 2.8s ease-in-out infinite alternate;
+}
+@keyframes meter {
+  0% {
+    transform: scaleY(0.35);
+  }
+  30% {
+    transform: scaleY(0.85);
+  }
+  40% {
+    transform: scaleY(0.5);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+#story {
+  position: relative;
+}
+.stage-story {
+  position: relative;
+  isolation: isolate;
+}
+#story.pinned {
+  height: calc(100svh - var(--deck) + var(--travel));
+}
+.pinned .stage-story {
+  position: sticky;
+  top: 0;
+  height: calc(100svh - var(--deck));
+  overflow: clip;
+}
+.pinned .beat {
+  position: absolute;
+  inset: 0;
+}
+.pinned .beat:not(:first-child) {
+  opacity: 0;
+}
+.beam {
+  display: none;
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.beam .signal {
+  color: #ebcdff;
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px #8321ff);
+}
+.beam .signal svg {
+  max-height: none;
+  width: 40%;
+  height: auto;
+}
+.beam .signal:before,
+.beam .signal:after {
+  height: 2px;
+}
+.pinned .beam {
+  display: block;
+}
+html[data-motion='off'] .stage canvas {
+  visibility: hidden;
+}
+@media (max-width: 680px) {
+  .stage {
+    transform-origin: 75% 50%;
+  }
+  .stage:before {
+    background: linear-gradient(90deg, #080714, #080714aa 83%, transparent);
+  }
+}
